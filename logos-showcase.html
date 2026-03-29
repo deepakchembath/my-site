@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Showcase — Deepak</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:        #0E0D0B;
+      --parchment:  #F4F0E8;
+      --dark:       #0E0D0B;
+      --dark-card:  #161410;
+      --amber:      #C4881C;
+      --light-text: #EDE8DF;
+      --muted:      #9E9488;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page Header ──────────────────────────────────── */
+    .page-header {
+      padding: 56px 64px 40px;
+      border-bottom: 1px solid rgba(14,13,11,0.1);
+    }
+    .page-header-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 0.85rem;
+      color: #6B6358;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Main Grid ────────────────────────────────────── */
+    .showcase {
+      padding: 56px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    /* ── Section ──────────────────────────────────────── */
+    .bg-section {}
+    .bg-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8A8278;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bg-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(14,13,11,0.12);
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* ── Logo Panel ───────────────────────────────────── */
+    .logo-panel {
+      padding: 56px 48px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .panel-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      opacity: 0.45;
+    }
+
+    .logo-display {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-display svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    /* ── Light background panels ──────────────────────── */
+    .panel-light {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .panel-light .panel-label { color: var(--ink); }
+    .panel-light svg { color: var(--ink); }
+
+    /* ── Parchment background panels ─────────────────── */
+    .panel-parchment {
+      background: var(--parchment);
+      color: var(--ink);
+    }
+    .panel-parchment .panel-label { color: var(--ink); }
+    .panel-parchment svg { color: var(--ink); }
+
+    /* ── Dark background panels ───────────────────────── */
+    .panel-dark {
+      background: var(--dark);
+      color: var(--light-text);
+    }
+    .panel-dark .panel-label { color: var(--light-text); }
+    .panel-dark svg { color: var(--light-text); }
+
+    /* ── Deep dark panel ──────────────────────────────── */
+    .panel-deep {
+      background: #080706;
+      color: var(--light-text);
+    }
+    .panel-deep .panel-label { color: var(--light-text); }
+    .panel-deep svg { color: var(--light-text); }
+
+    /* ── Scale row ────────────────────────────────────── */
+    .scale-section {}
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .scale-panel {
+      background: var(--dark);
+      padding: 36px 40px;
+      color: var(--light-text);
+    }
+    .scale-panel.light {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .scale-row + .scale-row {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .scale-panel.light .scale-row + .scale-row {
+      border-top-color: rgba(14,13,11,0.08);
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .scale-item-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.35;
+    }
+
+    .scale-item svg { height: auto; display: block; }
+    .scale-item.sz-full svg  { width: 240px; }
+    .scale-item.sz-md svg    { width: 160px; }
+    .scale-item.sz-sm svg    { width: 100px; }
+    .scale-item.sz-xs svg    { width: 56px; }
+
+    /* ── Notes ────────────────────────────────────────── */
+    .notes {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 40px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .note-block {}
+    .note-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--light-text);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .note-title span { color: var(--amber); }
+    .note-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .note-body li {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 14px;
+    }
+    .note-body li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      opacity: 0.6;
+      font-size: 0.7rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      .showcase { padding: 36px 24px; }
+      .page-header { padding: 36px 24px 28px; }
+      .logo-grid { grid-template-columns: 1fr; }
+      .scale-grid { grid-template-columns: 1fr; }
+      .notes { grid-template-columns: 1fr; padding: 28px 24px; gap: 32px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ── Page Header ────────────────────────────────────── -->
+<header class="page-header">
+  <div class="page-header-label">Brand Identity</div>
+  <h1>Logo Showcase</h1>
+  <p>Deepak — APAC Commercial Advisory &nbsp;·&nbsp; Two variants, dark and light contexts</p>
+</header>
+
+<div class="showcase">
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION 1: LIGHT BACKGROUNDS
+  ════════════════════════════════════════════════════ -->
+  <div class="bg-section">
+    <div class="bg-label">On light backgrounds</div>
+    <div class="logo-grid">
+
+      <!-- Logo V1 / White -->
+      <div class="logo-panel panel-light">
+        <div class="panel-label">Logo V1 — Mark + Wordmark &nbsp;·&nbsp; White</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" role="img" aria-label="Deepak logo V1">
+            <line x1="2"  y1="8"  x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+            <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+            <text x="73" y="38" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+            <text x="75" y="52" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V2 / White -->
+      <div class="logo-panel panel-light">
+        <div class="panel-label">Logo V2 — Typographic &nbsp;·&nbsp; White</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-label="Deepak logo V2">
+            <text x="2" y="58" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+            <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+            <text x="3" y="80" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V1 / Parchment -->
+      <div class="logo-panel panel-parchment">
+        <div class="panel-label">Logo V1 — Mark + Wordmark &nbsp;·&nbsp; Warm paper</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" role="img" aria-label="Deepak logo V1">
+            <line x1="2"  y1="8"  x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+            <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+            <text x="73" y="38" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+            <text x="75" y="52" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V2 / Parchment -->
+      <div class="logo-panel panel-parchment">
+        <div class="panel-label">Logo V2 — Typographic &nbsp;·&nbsp; Warm paper</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-label="Deepak logo V2">
+            <text x="2" y="58" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+            <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+            <text x="3" y="80" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION 2: DARK BACKGROUNDS
+  ════════════════════════════════════════════════════ -->
+  <div class="bg-section">
+    <div class="bg-label">On dark backgrounds</div>
+    <div class="logo-grid">
+
+      <!-- Logo V1 / Dark (website bg) -->
+      <div class="logo-panel panel-dark">
+        <div class="panel-label">Logo V1 — Mark + Wordmark &nbsp;·&nbsp; Website dark</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" role="img" aria-label="Deepak logo V1">
+            <line x1="2"  y1="8"  x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+            <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+            <text x="73" y="38" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+            <text x="75" y="52" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V2 / Dark (website bg) -->
+      <div class="logo-panel panel-dark">
+        <div class="panel-label">Logo V2 — Typographic &nbsp;·&nbsp; Website dark</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-label="Deepak logo V2">
+            <text x="2" y="58" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+            <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+            <text x="3" y="80" fill="currentColor" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V1 / Deep black -->
+      <div class="logo-panel panel-deep">
+        <div class="panel-label">Logo V1 — Mark + Wordmark &nbsp;·&nbsp; Deep black</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" role="img" aria-label="Deepak logo V1">
+            <line x1="2"  y1="8"  x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2"  y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+            <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+            <text x="73" y="38" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+            <text x="75" y="52" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo V2 / Deep black -->
+      <div class="logo-panel panel-deep">
+        <div class="panel-label">Logo V2 — Typographic &nbsp;·&nbsp; Deep black</div>
+        <div class="logo-display">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-label="Deepak logo V2">
+            <text x="2" y="58" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+            <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+            <text x="3" y="80" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION 3: SCALE TESTS
+  ════════════════════════════════════════════════════ -->
+  <div class="scale-section">
+    <div class="bg-label">Scale tests</div>
+    <div class="scale-grid">
+
+      <!-- V1 scales — dark -->
+      <div class="scale-panel">
+        <div class="panel-label" style="font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DF;opacity:0.35;margin-bottom:28px;">Logo V1 at multiple sizes</div>
+        <div class="scale-row">
+          <div class="scale-item sz-full">
+            <div class="scale-item-label">Full / Nav</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" aria-hidden="true">
+              <line x1="2" y1="8" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+              <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+              <text x="73" y="38" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+              <text x="75" y="52" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-item sz-md">
+            <div class="scale-item-label">Medium / Footer</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" aria-hidden="true">
+              <line x1="2" y1="8" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+              <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+              <text x="73" y="38" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+              <text x="75" y="52" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+          <div class="scale-item sz-sm">
+            <div class="scale-item-label">Small</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" aria-hidden="true">
+              <line x1="2" y1="8" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="34" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="2" y1="60" x2="43" y2="34" stroke="#C4881C" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="43" cy="34" r="4.5" fill="#C4881C"/>
+              <line x1="61" y1="14" x2="61" y2="54" stroke="#C4881C" stroke-width="0.75" stroke-opacity="0.35"/>
+              <text x="73" y="38" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.13em">DEEPAK</text>
+              <text x="75" y="52" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8" font-weight="500" letter-spacing="0.22em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 scales — dark -->
+      <div class="scale-panel">
+        <div class="panel-label" style="font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DF;opacity:0.35;margin-bottom:28px;">Logo V2 at multiple sizes</div>
+        <div class="scale-row">
+          <div class="scale-item sz-full">
+            <div class="scale-item-label">Full / Hero</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" aria-hidden="true">
+              <text x="2" y="58" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+              <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+              <text x="3" y="80" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-item sz-md">
+            <div class="scale-item-label">Medium</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" aria-hidden="true">
+              <text x="2" y="58" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+              <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+              <text x="3" y="80" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+          <div class="scale-item sz-sm">
+            <div class="scale-item-label">Small</div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" aria-hidden="true">
+              <text x="2" y="58" fill="#EDE8DF" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" font-style="italic" letter-spacing="-0.01em">Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+              <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+              <text x="3" y="80" fill="#EDE8DF" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.2em" opacity="0.48">APAC COMMERCIAL ADVISORY</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       NOTES
+  ════════════════════════════════════════════════════ -->
+  <div class="notes">
+    <div class="note-block">
+      <div class="note-title">Logo V1 — <span>Mark + Wordmark</span></div>
+      <ul class="note-body">
+        <li>Three rays converging to a focal point — multiple APAC markets to one strategic outcome</li>
+        <li>Works best at nav size (28–40px height) and above</li>
+        <li>Use as the primary logo in nav, email signatures, presentations</li>
+        <li>Mark alone (just the convergence icon) works as a favicon or social avatar</li>
+        <li>Amber mark is the consistent element across all contexts</li>
+      </ul>
+    </div>
+    <div class="note-block">
+      <div class="note-title">Logo V2 — <span>Typographic</span></div>
+      <ul class="note-body">
+        <li>Italic Cormorant Garamond — editorial, confident, distinctive</li>
+        <li>Amber period mirrors the nav logo treatment on the website</li>
+        <li>Works best at large sizes — hero sections, printed materials, decks</li>
+        <li>The amber rule line creates visual separation without clutter</li>
+        <li>Can drop the descriptor line in very constrained contexts</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /showcase -->
+
+</body>
+</html>

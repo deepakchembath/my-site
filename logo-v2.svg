@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logo V2 — Pure Typographic
+  "Deepak." — italic serif, period in amber
+  Amber rule divides wordmark from descriptor
+  Text: fill="currentColor" — adapts to dark/light backgrounds
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-labelledby="lv2-title">
+  <title id="lv2-title">Deepak — APAC Commercial Advisory</title>
+
+  <!-- ── Main wordmark ─────────────────────────────────── -->
+  <!-- "Deepak" in italic serif, period as amber accent -->
+  <text
+    x="2" y="58"
+    fill="currentColor"
+    font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+    font-size="52"
+    font-weight="600"
+    font-style="italic"
+    letter-spacing="-0.01em"
+  >Deepak<tspan fill="#C4881C" font-style="normal">.</tspan></text>
+
+  <!-- ── Amber rule ─────────────────────────────────────── -->
+  <rect x="2" y="66" width="268" height="0.85" fill="#C4881C" opacity="0.5"/>
+
+  <!-- ── Descriptor ─────────────────────────────────────── -->
+  <text
+    x="3" y="80"
+    fill="currentColor"
+    font-family="'Jost', 'Helvetica Neue', Arial, sans-serif"
+    font-size="8.5"
+    font-weight="500"
+    letter-spacing="0.2em"
+    opacity="0.48"
+  >APAC COMMERCIAL ADVISORY</text>
+
+</svg>
